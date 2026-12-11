@@ -1,0 +1,5 @@
+﻿Bước,Số câu hỏi
+Ban đầu,5377
+Bỏ câu quá ngắn,5377
+Bỏ câu trùng hoàn toàn,5377
+Bỏ câu gần trùng (Levenshtein),5373
