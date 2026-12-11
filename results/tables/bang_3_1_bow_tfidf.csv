@@ -1,0 +1,5 @@
+﻿Mô hình,BoW,TF-IDF,Tốt hơn
+Logistic Regression,0.7975,0.8338,TF-IDF
+MLP (PyTorch),0.8209,0.8229,TF-IDF
+Naive Bayes,0.8039,0.7946,BoW
+SVM,0.7728,0.8267,TF-IDF
