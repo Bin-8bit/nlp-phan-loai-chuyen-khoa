@@ -1,0 +1,24 @@
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Dữ liệu thô và trung gian: còn tên, email người hỏi -> KHÔNG đưa lên GitHub
+# (TV1 chia sẻ riêng file data/raw/alobacsi_raw.csv cho nhóm nếu cần chạy lại notebook 01–03)
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+
+# Tài liệu nội bộ của nhóm (phân công, hướng dẫn, rubric) -> không đưa lên GitHub
+docs/
+
+# Hệ điều hành / IDE / Office
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+~$*

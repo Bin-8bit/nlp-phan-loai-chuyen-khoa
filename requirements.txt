@@ -1,0 +1,28 @@
+# Đã chạy thử trên Python 3.13 (Windows)
+# Cài: pip install -r requirements.txt
+# Riêng torch bản CPU (nhẹ hơn): pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+# Thu thập dữ liệu (Lab 03)
+beautifulsoup4==4.15.0
+
+# Xử lý dữ liệu, tiền xử lý tiếng Việt
+pandas==3.0.5
+numpy==2.3.3
+scipy==1.18.1
+underthesea==9.5.0
+nltk==3.10.4
+
+# Mô hình
+scikit-learn==1.9.0
+torch==2.15.0
+joblib==1.6.0
+
+# Trực quan hóa
+matplotlib==3.11.2
+wordcloud==1.9.6
+
+# Notebook và ứng dụng
+jupyter
+streamlit==1.68.0
+
+# Gán nhãn thủ công (cài riêng nếu cần): pip install label-studio
