@@ -92,10 +92,10 @@ Mỗi thành viên phụ trách một phần dữ liệu **và** một mô hình
 
 | Thành viên | Phần dữ liệu / ứng dụng | Mô hình phân lớp | Mục báo cáo |
 |---|---|---|---|
-| TV1 – [Họ tên – MSSV] | Thu thập dữ liệu, gán nhãn (notebook 01, 02) | Naive Bayes (05a) | 2.1.4, 2.2.1, 2.2.2 |
-| TV2 – [Họ tên – MSSV] | Ẩn danh, làm sạch, tiền xử lý, EDA (notebook 03, `tien_xu_ly.py`) | Logistic Regression (05b) | 2.1.1, 2.1.2, 2.1.5, 2.2.3, 2.2.4 |
-| TV3 – [Họ tên – MSSV] | Vector hóa dùng chung, so sánh tổng hợp (notebook 04, 06) | SVM (05c) | 2.1.3, 2.1.6, 2.3, 3.1, 3.2 |
-| TV4 – [Họ tên – MSSV] | Ứng dụng web (`app/app.py`) | MLP – học sâu (05d) | 2.1.7, 3.3 |
+| TV1 – Nguyễn Minh Nhựt – 31241024651 | Thu thập dữ liệu, gán nhãn (notebook 01, 02) | Naive Bayes (05a) | 2.1.4, 2.2.1, 2.2.2 |
+| TV2 – Nguyễn Đăng Khoa – 31241024290 | Ẩn danh, làm sạch, tiền xử lý, EDA (notebook 03, `tien_xu_ly.py`) | Logistic Regression (05b) | 2.1.1, 2.1.2, 2.1.5, 2.2.3, 2.2.4 |
+| TV3 – Nguyễn Huỳnh Hải Đăng – 31241021967 | Vector hóa dùng chung, so sánh tổng hợp (notebook 04, 06) | SVM (05c) | 2.1.3, 2.1.6, 2.3, 3.1, 3.2 |
+| TV4 – Bùi Tuấn Minh – 31241022091 | Ứng dụng web (`app/app.py`) | MLP – học sâu (05d) | 2.1.7, 3.3 |
 | Cả nhóm | Gán nhãn thủ công trên Label Studio (~97 câu/người) | | Chương 1, Chương 4 |
 
 ## Công cụ
