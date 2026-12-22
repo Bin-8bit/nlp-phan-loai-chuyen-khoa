@@ -24,7 +24,7 @@ Người bệnh hỏi đáp sức khỏe trực tuyến thường không biết 
 - **Thu thập:** lấy ngẫu nhiên 8.000 trong 46.915 câu hỏi bằng `urllib` + `BeautifulSoup` (như Lab 03) → 7.999 câu.
 - **Gán nhãn:** gộp khoảng 45 chuyên mục của website thành các lớp chuyên khoa, bỏ chuyên mục chung chung và lớp dưới 150 câu → 5.377 câu; sau khi bỏ câu gần trùng còn **5.373 câu, 13 lớp**. Một mẫu ~390 câu được cả nhóm gán nhãn lại thủ công trên **Label Studio** để đo độ tin cậy của nhãn (Cohen's kappa).
 - **Số câu theo lớp:** Tiêu hóa – Gan mật 678 · Nhi khoa 655 · Da liễu 578 · Cơ xương khớp 554 · Tai Mũi Họng 479 · Sản – Phụ khoa 453 · Thận – Tiết niệu – Nam khoa 409 · Hô hấp 373 · Răng Hàm Mặt 345 · Mắt 274 · Tim mạch 230 · Nội tiết 186 · Tâm lý – Tâm thần 159.
-- **Quyền riêng tư:** tên, email, số điện thoại, chữ ký cuối câu dạng "(Tên, tuổi – nơi ở)" và tên bạn đọc được trang web nhắc trong tiêu đề ("nhắn bạn …") được xóa (hàm `an_danh`). Dữ liệu thô `data/raw/` và `data/interim/` **không** đưa lên GitHub; chỉ dữ liệu đã ẩn danh trong `data/processed/` được công bố. Dữ liệu chỉ dùng cho mục đích học tập.
+- **Quyền riêng tư:** tên, email, số điện thoại, chữ ký cuối câu dạng "(Tên, tuổi – nơi ở)" và tên bạn đọc được trang web nhắc trong tiêu đề ("nhắn bạn …") được xóa (hàm `an_danh`); tên người hỏi tự xưng hoặc ký trong câu được thay bằng `[tên]` (hàm `che_ten`). Cột `text_clean` có thể còn tên gọi trùng với từ thông dụng (ví dụ "bình", "hương"). Dữ liệu thô `data/raw/` và `data/interim/` **không** đưa lên GitHub; chỉ dữ liệu đã ẩn danh trong `data/processed/` được công bố. Dữ liệu chỉ dùng cho mục đích học tập.
 
 ## Cấu trúc thư mục
 

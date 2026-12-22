@@ -3,6 +3,7 @@
 Giải thích từng bước ở notebook 03, mục 4. Phụ trách: TV2.
 """
 import re
+import unicodedata
 from underthesea import word_tokenize
 
 # Cụm xã giao đầu/cuối câu hỏi: câu nào cũng có nên không giúp phân loại
@@ -55,6 +56,49 @@ def an_danh(text):
     text = re.sub(rf"\b([Bb]ạn)\s+{ten}(?:\s{ten}){{0,3}}", r"\1", text)
     text = re.sub(r"(\+84|0)\d[\d\s\.]{7,12}\d", " ", text)                      # số điện thoại
     return " ".join(text.split())
+
+
+# Tên người hỏi tự xưng ("Em tên Bình") hoặc ký ngoài các dạng mà an_danh đã xử lý
+CHU_TEN = rf"{CHU_HOA}[a-zà-ỹđ]+"                                  # một chữ của tên
+TEN_NGAN = rf"{CHU_TEN}(?:\s{CHU_TEN}){{0,3}}"                      # 1-4 chữ
+TEN_DAI = rf"{CHU_TEN}(?:\s{CHU_TEN}){{1,3}}"                       # 2-4 chữ
+TU_XUNG = r"(?:[Ee]m|[Cc]háu|[Cc]on|[Tt]ôi|[Mm]ình)"
+MAU_TEN = [
+    rf"\b{TU_XUNG}(?:\s(?:ấy\s)?tên(?:\slà)?|\slà)\s({TEN_NGAN})(?![\w?])",   # "Em tên là Bình", "Tôi là Trần Thị B"
+    rf"\b(?:BS|[Bb]ác sĩ)(?:\stư)?\stên\s({TEN_NGAN})",
+    rf"^{TU_XUNG}\s({TEN_DAI})(?=\s[a-zà-ỹđ])",                     # "Cháu Trần B ở Cần Thơ..." ở đầu câu hỏi
+    rf"[Bb]ạn đọc\s({TEN_DAI})\s*$",
+    rf"[.!?]\s+({TEN_DAI})\s*(?:[-–]\s*(?:{TEN_DAI})?\s*\)?)?\s*$",   # ký cuối câu: "... cảm ơn. Trần Thị B - Cần Thơ"
+    rf"\(({TEN_DAI})(?=\)\s*,?\s*$|\s[-–])",                      # "(Trần Thị B)," ở cuối hoặc "(Trần Thị B - Cần Thơ"
+    rf"\(((?:{CHU_HOA}\.?){{1,3}}\s{CHU_TEN})(?=\s[-–])",         # "(T.T Bình - Cần Thơ)"
+]
+
+
+def che_ten(text):
+    """Thay tên người hỏi trong câu bằng "[tên]". Trả về (câu đã che, danh sách tên đã che)."""
+    goc, text = text, unicodedata.normalize("NFC", text)               # đưa chữ gõ dấu kiểu tổ hợp về dạng dựng sẵn
+    ten = []
+
+    def thay(m):
+        ten.append(m.group(1))
+        dau = m.start(1) - m.start()
+        return m.group(0)[:dau] + "[tên]" + m.group(0)[dau + len(m.group(1)):]
+
+    for mau in MAU_TEN:
+        text = re.sub(mau, thay, text)
+    for t in set(ten):                                                # tên nhắc lại ở câu sau: "bé Bình"
+        text = re.sub(rf"\b([Bb]é|{TU_XUNG})\s{re.escape(t)}\b", r"\1 [tên]", text)
+    return (text, ten) if ten else (goc, ten)                         # câu không có tên thì giữ nguyên
+
+
+def tu_chua_ten(text_clean, ten):
+    """Tìm các từ (đã tách) trong text_clean ứng với một tên, ví dụ "Trần Thị B" -> ["trần_thị_b"]."""
+    can_tim = re.sub(r"[^\w\s]", " ", ten.lower()).split()
+    am_tiet = [(a, tu) for tu in text_clean.split() for a in tu.split("_") if a]
+    for i in range(len(am_tiet) - len(can_tim) + 1):
+        if [a for a, _ in am_tiet[i:i + len(can_tim)]] == can_tim:
+            return list(dict.fromkeys(tu for _, tu in am_tiet[i:i + len(can_tim)]))
+    return []
 
 
 def tien_xu_ly(text):
